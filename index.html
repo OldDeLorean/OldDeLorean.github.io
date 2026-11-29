@@ -9,11 +9,15 @@
   body { margin: 0; background: #fcfcfa; color: #1d1d1b; font: 16px/1.6 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
   a { color: #24527a; }
   .layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 64px; max-width: 1040px; margin: 0 auto; padding: 56px 32px 80px; }
+  .side { position: sticky; top: 56px; align-self: start; }
   .side img { width: 150px; height: 190px; object-fit: cover; }
   .side .name { margin-top: 18px; font: 26px/1.2 Georgia, serif; }
   .side .role { margin-top: 6px; color: #666; font-size: 14px; }
-  .side ul { list-style: none; padding: 0; margin: 20px 0 0; font-size: 14px; }
-  .side li { margin-bottom: 4px; }
+  .side .cv { display: inline-block; margin-top: 18px; font-size: 14px; }
+  .icons { display: flex; gap: 16px; margin-top: 14px; }
+  .icons a { display: grid; width: 22px; height: 22px; place-items: center; color: #666; }
+  .icons a:hover { color: #24527a; }
+  .icons svg { width: 19px; height: 19px; }
   h2 { margin: 48px 0 14px; font: 22px/1.3 Georgia, serif; font-weight: normal; }
   .intro p { margin: 0 0 12px; font-size: 17px; }
   .news > div { display: grid; grid-template-columns: 82px 1fr; gap: 8px; margin-bottom: 6px; }
@@ -33,8 +37,8 @@
   .rows p { margin: 2px 0 0; color: #555; font-size: 14.5px; }
 
   @media (max-width: 760px) {
+    .side { position: static; margin-bottom: 32px; }
     .layout { display: block; padding: 32px 20px 60px; }
-    .side { margin-bottom: 32px; }
     .side img { width: 120px; height: 152px; }
     .rows > div { grid-template-columns: 1fr; gap: 0; margin-bottom: 14px; }
     .pub .duo img { height: 120px; }
@@ -47,13 +51,21 @@
     <img src="assets/fedor.jpg" alt="Fedor Rodionov">
     <div class="name">Fedor Rodionov</div>
     <div class="role">PhD student, KAUST</div>
-    <ul>
-      <li><a href="mailto:fed.rodionov@gmail.com">fed.rodionov@gmail.com</a></li>
-      <li><a href="assets/Fedor_Rodionov_CV.pdf">CV (PDF)</a></li>
-      <li><a href="https://scholar.google.com/citations?user=fZSFZ8IAAAAJ">Google Scholar</a></li>
-      <li><a href="https://github.com/OldDeLorean">GitHub</a></li>
-      <li><a href="https://www.linkedin.com/in/olddelorean">LinkedIn</a></li>
-    </ul>
+    <a class="cv" href="assets/Fedor_Rodionov_CV.pdf">CV (PDF)</a>
+    <div class="icons">
+      <a href="mailto:fed.rodionov@gmail.com" title="Email" aria-label="Email">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+      </a>
+      <a href="https://scholar.google.com/citations?user=fZSFZ8IAAAAJ" title="Google Scholar" aria-label="Google Scholar">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/><path d="M5 13.18v3.32C5 18.43 8.13 20 12 20s7-1.57 7-3.5v-3.32l-7 3.82-7-3.82z"/></svg>
+      </a>
+      <a href="https://github.com/OldDeLorean" title="GitHub" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05A9.4 9.4 0 0112 6.84c.85 0 1.71.12 2.51.34 1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.6.69.49A10.02 10.02 0 0022 12.25C22 6.58 17.52 2 12 2z"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/olddelorean" title="LinkedIn" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14zM8.34 17V10.4H6.16V17h2.18zM7.25 9.5a1.27 1.27 0 100-2.54 1.27 1.27 0 000 2.54zM18 17v-3.62c0-1.93-.41-3.42-2.67-3.42-1.08 0-1.81.6-2.11 1.16h-.03V10.4h-2.09V17h2.18v-3.26c0-.86.16-1.69 1.23-1.69 1.05 0 1.07.98 1.07 1.75V17H18z"/></svg>
+      </a>
+    </div>
   </aside>
 
   <main>
